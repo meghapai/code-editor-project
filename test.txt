@@ -1,0 +1,45 @@
+import { keymap } from "@codemirror/view";
+
+const focusShortcuts = keymap.of([
+  {
+    key: "Ctrl-1",
+    run: () => {
+      editorRef1.current?.view?.focus();
+      return true;
+    },
+  },
+  {
+    key: "Ctrl-2",
+    run: () => {
+      editorRef2.current?.view?.focus();
+      return true;
+    },
+  },
+  {
+    key: "Ctrl-3",
+    run: () => {
+      editorRef3.current?.view?.focus();
+      return true;
+    },
+  },
+]);
+
+useEffect(() => {
+  const handleKeyDown = (e) => {
+    if (e.ctrlKey && e.key === "1") {
+      e.preventDefault();
+      editorRef1.current?.view?.focus();
+    }
+    if (e.ctrlKey && e.key === "2") {
+      e.preventDefault();
+      editorRef2.current?.view?.focus();
+    }
+    if (e.ctrlKey && e.key === "3") {
+      e.preventDefault();
+      editorRef3.current?.view?.focus();
+    }
+  };
+
+  window.addEventListener("keydown", handleKeyDown);
+  return () => window.removeEventListener("keydown", handleKeyDown);
+}, []);

@@ -21,8 +21,9 @@ body {
 }
 
 .editor-title {
-  /* display: flex;
-  justify-content: space-between; */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   background-color: hsl(225, 6%, 13%);
   color: white;
   padding: 0.5rem 0.5rem 0.5rem 1rem;
@@ -51,4 +52,11 @@ body {
   border: none;
   color: white;
   cursor: pointer;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
 }
