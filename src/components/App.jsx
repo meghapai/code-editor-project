@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState } from "react";
 import Editor from "./Editor";
 import useLocalStorage from "../hooks/useLocalStorage";
 
@@ -8,9 +8,6 @@ function App() {
   const [css, setCss] = useLocalStorage("js", "");
 
   const [srcDoc, setSrcDoc] = useState("");
-  const editorRef1 = useRef(null);
-const editorRef2 = useRef(null);
-const editorRef3 = useRef(null);
 
   useEffect(() => {
     const timeOut = setTimeout(() => {
@@ -26,25 +23,23 @@ const editorRef3 = useRef(null);
   }, [html, css, js]);
 
   useEffect(() => {
-  const handleKeyDown = (e) => {
-    if (e.ctrlKey && e.key === "1") {
-      e.preventDefault();
-      editorRef1.current?.view?.focus();
-    }
-    if (e.ctrlKey && e.key === "2") {
-      e.preventDefault();
-      editorRef2.current?.view?.focus();
-    }
-    if (e.ctrlKey && e.key === "3") {
-      e.preventDefault();
-      editorRef3.current?.view?.focus();
-    }
-  };
+    const handler = (e) => {
+      // Detect Cmd+S / Ctrl+S
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault(); // Stop browser save dialog
+        console.log("✅ Global Save Triggered");
 
-  window.addEventListener("keydown", handleKeyDown);
-  return () => window.removeEventListener("keydown", handleKeyDown);
-}, []);
+        // Place your actual save logic here
+      }
+    };
 
+    // Add to document instead of window
+    document.addEventListener("keydown", handler, true); // Capture phase
+
+    return () => {
+      document.removeEventListener("keydown", handler, true);
+    };
+  }, []);
 
   return (
     <>
@@ -54,21 +49,18 @@ const editorRef3 = useRef(null);
           displayName="HTML"
           value={html}
           onChangeFunc={setHtml}
-           editorRef={editorRef1}
         />
         <Editor
           language="css"
           displayName="CSS"
           value={css}
           onChangeFunc={setCss}
-           editorRef={editorRef2}
         />
         <Editor
           language="javascript"
           displayName="JS"
           value={js}
           onChangeFunc={setJs}
-           editorRef={editorRef3}
         />
       </div>
       <div className="pane">
