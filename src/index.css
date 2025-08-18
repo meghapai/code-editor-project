@@ -54,35 +54,9 @@ body {
   cursor: pointer;
 }
 
-.container{
+.container {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 20px;
-}
-
-.console-panel {
-  background-color: #1e1e1e;
-  color: #dcdcdc;
-  padding: 10px;
-  margin-top: 10px;
-  border-radius: 4px;
-  font-family: monospace;
-  max-height: 200px;
-  overflow-y: auto;
-}
-
-.console-title {
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-.run-btn {
-  margin-top: 10px;
-  padding: 6px 12px;
-  background-color: #007acc;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
 }

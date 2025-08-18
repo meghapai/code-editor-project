@@ -22,25 +22,6 @@ function App() {
     return () => clearTimeout(timeOut);
   }, [html, css, js]);
 
-  useEffect(() => {
-    const handler = (e) => {
-      // Detect Cmd+S / Ctrl+S
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") {
-        e.preventDefault(); // Stop browser save dialog
-        console.log("✅ Global Save Triggered");
-
-        // Place your actual save logic here
-      }
-    };
-
-    // Add to document instead of window
-    document.addEventListener("keydown", handler, true); // Capture phase
-
-    return () => {
-      document.removeEventListener("keydown", handler, true);
-    };
-  }, []);
-
   return (
     <>
       <div className="pane top-pane">

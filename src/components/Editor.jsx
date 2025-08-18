@@ -3,32 +3,21 @@ import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { html } from "@codemirror/lang-html";
 import { css } from "@codemirror/lang-css";
-import { EditorView, lineNumbers, keymap } from "@codemirror/view";
+import { EditorView, lineNumbers } from "@codemirror/view";
 import { lintGutter } from "@codemirror/lint";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCompressAlt, faExpandAlt } from "@fortawesome/free-solid-svg-icons";
 import { githubLight, githubDark } from "@uiw/codemirror-theme-github";
 import { styled } from "@mui/material/styles";
 import Switch from "@mui/material/Switch";
-import { defaultKeymap } from "@codemirror/commands";
+import { autocompletion } from "@codemirror/autocomplete";
+import { htmlTemplateCompletion } from "./template";
 
 const extensionsMap = {
   javascript: javascript(),
   html: html(),
   css: css(),
 };
-
-const customKeymap = [
-  {
-    key: "Mod-s", // Ctrl+S / Cmd+S
-    preventDefault: true,
-    run: () => {
-      console.log("Custom Save Triggered!");
-      // Place your save logic here (e.g., save to file, API call, etc.)
-      return true; // returning true stops further processing
-    },
-  },
-];
 
 const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   width: 60,
@@ -118,11 +107,13 @@ function Editor({ displayName, language, value, onChangeFunc }) {
         value={value}
         className="code-mirror-wrapper"
         extensions={[
-          keymap.of([...customKeymap, ...defaultKeymap]),
           EditorView.lineWrapping,
           lintGutter(),
           extensionsMap[language],
           lineNumbers(),
+          autocompletion({
+            override: language === "html" ? [htmlTemplateCompletion] : [],
+          }),
         ]}
         theme={light ? githubLight : githubDark}
       />
