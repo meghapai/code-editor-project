@@ -47,7 +47,7 @@ npm install
 ### 3. Run the app
 
 ```bash
-npm start
+npm run dev
 ```
 
 ### Acknowledgements
